@@ -1,5 +1,5 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-
+import { Platform } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { HomeStack } from "./HomeStack";
 import { ProfileStack } from "./ProfileStack";
@@ -13,18 +13,33 @@ export function TabsStack() {
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
-        tabBarStyle: { backgroundColor: "#fff" },
-        tabBarActiveTintColor: "#1E40AF",
-        animation: "shift", // 'shift', 'fade', 'none'
+        tabBarStyle: {
+          backgroundColor: "#FFFFFF",
+          borderTopWidth: 1,
+          borderTopColor: "#E5E7EB",
+          height: Platform.OS === "ios" ? 85 : 65,
+          paddingTop: 8,
+          paddingBottom: Platform.OS === "ios" ? 28 : 10,
+        },
+        tabBarActiveTintColor: "#3B82F6",
+        tabBarInactiveTintColor: "#9CA3AF",
+        tabBarLabelStyle: {
+          fontSize: 12,
+          fontWeight: "600",
+        },
       }}
     >
       <Tab.Screen
         name="HomeTab"
         component={HomeStack}
         options={{
-          title: "Início",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home" size={size} color={color} />
+          title: "Inicio",
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons
+              name={focused ? "home" : "home-outline"}
+              size={26}
+              color={color}
+            />
           ),
         }}
       />
@@ -32,9 +47,13 @@ export function TabsStack() {
         name="QuestionsTab"
         component={QuestionsStack}
         options={{
-          title: "Solução",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="help-circle-outline" size={size} color={color} />
+          title: "Resolver",
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons
+              name={focused ? "bulb" : "bulb-outline"}
+              size={26}
+              color={color}
+            />
           ),
         }}
       />
@@ -42,9 +61,13 @@ export function TabsStack() {
         name="Essay"
         component={EssayStack}
         options={{
-          title: "Redaçao",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="pencil-outline" size={size} color={color} />
+          title: "Redacao",
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons
+              name={focused ? "create" : "create-outline"}
+              size={26}
+              color={color}
+            />
           ),
         }}
       />
@@ -53,8 +76,12 @@ export function TabsStack() {
         component={ProfileStack}
         options={{
           title: "Perfil",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="person" size={size} color={color} />
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons
+              name={focused ? "person" : "person-outline"}
+              size={26}
+              color={color}
+            />
           ),
         }}
       />

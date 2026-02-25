@@ -6,7 +6,7 @@ const Stack = createNativeStackNavigator()
 
 export function ProfileStack() {
   return (
-    <Stack.Navigator>
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen name="Profile" component={ProfileScreen} />
       <Stack.Screen name="ProfileResetPassword" component={ProfileResetPasswordScreen} />
     </Stack.Navigator>
